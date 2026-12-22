@@ -93,9 +93,9 @@ function drawRail(p) {
 }
 const flakes = Array.from({ length: 130 }, (_, i) => ({ x: Math.random(), y: Math.random(), z: .25 + Math.random() ** 3 * 1.6, w: i }));
 function drawIris(p, now) {
-  const stageH = scene.clientHeight, o = ease(seg(p, .06, .55)), r0 = Math.min(W, H) * .17 * clamp(p * 30 + .25), r = r0 + (Math.hypot(W, stageH) * .62 - r0) * o;
-  scene.style.clipPath = o === 1 ? 'none' : `circle(${r}px at 50% ${42 + o * 8}%)`;
-  scene.firstElementChild.style.transform = `scale(${1.55 - .5 * ease(seg(p, 0, .6)) + .22 * seg(p, .6, 1)}) translate(${(mouse.x - .5) * -1.2}%,0)`;
+  const stageH = scene.clientHeight, o = ease(seg(p, .06, .55)), r0 = Math.min(W, H) * .17 * clamp(p * 30 + .25), r = r0 + (Math.hypot(W, stageH) * .7 - r0) * o;
+  scene.style.clipPath = o === 1 ? 'none' : `circle(${r}px at 50% ${W < 760 ? 73 - o * 23 : 60 - o * 10}%)`;
+  scene.firstElementChild.style.transform = `scale(${1.5 - .5 * ease(seg(p, 0, .6)) + .12 * seg(p, .6, 1)}) translate(${(mouse.x - .5) * -1.2}%,0)`;
   const b = $('.line .btn'), on = seg(p, .55, .68); b.style.opacity = on; b.style.visibility = on ? '' : 'hidden'; b.classList.toggle('on', on > .5);
   const c = $('#snow').getContext('2d'); c.clearRect(0, 0, W, stageH); if (calm || !o) return;
   c.fillStyle = '#fff';
@@ -118,6 +118,9 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 addEventListener('resize', measure);
+// шапка ховається, коли гортаєте вниз, і повертається, коли вгору
+let lastY = scrollY;
+addEventListener('scroll', () => { const d = scrollY - lastY; if (Math.abs(d) < 6) return; $('#top').classList.toggle('hide', d > 0 && scrollY > H * .5); lastY = scrollY; }, { passive: true });
 addEventListener('pointermove', e => {
   if (e.pointerType === 'mouse') { mouse.tx = e.clientX / W; mouse.ty = e.clientY / H; }
   const f = e.target.closest?.('.fc .im,.pc .im,.gal'); if (!f) return;
@@ -181,10 +184,11 @@ function toast() {
   const b = $('#bagBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
 }
 function fly(n, r) {
+  $('#top').classList.remove('hide');
   if (calm) return toast();
-  const i = new Image(); i.src = src(n); i.className = 'fly'; const b = $('#bagN').getBoundingClientRect();
+  const i = new Image(); i.src = src(n); i.className = 'fly'; const b = $('#bagN').getBoundingClientRect(), up = $('#top').getBoundingClientRect().top;
   Object.assign(i.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); document.body.append(i);
-  const dx = b.left + b.width / 2 - r.left - r.width / 2, dy = b.top + b.height / 2 - r.top - r.height / 2;
+  const dx = b.left + b.width / 2 - r.left - r.width / 2, dy = b.top - up + b.height / 2 - r.top - r.height / 2;
   i.animate([{ transform: 'none' }, { transform: `translate(${dx * .35}px,${dy * .1 + 40}px) scale(.45) rotate(-8deg)`, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(.03) rotate(12deg)`, opacity: .6 }], { duration: 850, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.finally(() => { i.remove(); toast(); });
 }
 function openCart() { step = 'cart'; paintCart(); $('#toast').classList.remove('on'); cartEl.showModal(); }
