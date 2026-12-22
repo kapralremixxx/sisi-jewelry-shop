@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SISI Jewelry</title>
+<meta name="description" content="Biżuteria ze srebra 925 i srebra pozłacanego. Pierścionki, naszyjniki, bransoletki i kolczyki.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" as="image" href="img/hero.webp">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="curtain" aria-hidden="true"><b>SISI</b><i>JEWELRY</i></div>
+
+<header id="top">
+  <a class="brand" href="#hero" aria-label="SISI Jewelry"><b>SISI</b><i>JEWELRY</i></a>
+  <nav>
+    <a href="#kolekcja" data-t="nav1"></a><a href="#historia" data-t="nav2"></a><a href="#sklep" data-t="nav3"></a><a href="#prezent" data-t="nav4"></a>
+  </nav>
+  <div class="tools">
+    <div class="lang"><button data-lang="pl">PL</button><button data-lang="ua">UA</button></div>
+    <button class="bag" id="bagBtn"><span data-t="bag"></span> <b id="bagN">0</b></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero" data-pin>
+  <div class="stage">
+    <div class="hand"><img src="img/hero.webp" alt="Dłoń z pierścionkiem wysadzanym czterema rzędami cyrkonii"></div>
+    <div class="torch"></div>
+    <canvas id="glints" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h1><span class="ln"><span data-t="h1a"></span></span><span class="ln"><em data-t="h1b"></em></span><span class="ln"><span data-t="h1c"></span></span></h1>
+      <p data-t="lead"></p>
+      <a class="btn" href="#kolekcja" data-t="cta"></a>
+    </div>
+    <button class="hot" data-open="band"><span class="dot"></span><span class="hotT"></span></button>
+    <div class="hint" data-t="scroll"></div>
+  </div>
+</section>
+
+<section class="rail" id="kolekcja" data-pin>
+  <div class="stage">
+    <div class="track">
+      <div class="intro"><h2 data-t="colT"></h2><p data-t="colP"></p></div>
+      <div class="cards" id="feat"></div>
+      <a class="end" href="#sklep"><span data-t="all"></span><svg viewBox="0 0 60 20" aria-hidden="true"><path d="M0 10h58M49 1l9 9-9 9"/></svg></a>
+    </div>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+
+<section class="iris" data-pin>
+  <div class="stage">
+    <div class="scene"><img src="img/scene.webp" alt="Srebrny naszyjnik ze śnieżynką na czerwonym materiale" loading="lazy"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="line"><p><span data-t="iris1"></span> <em data-t="iris2"></em></p><button class="btn" data-open="snow"></button></div>
+  </div>
+</section>
+
+<section class="story" id="historia">
+  <div class="pic"><img src="img/sisi.webp" alt="Portret cesarzowej Elżbiety, zwanej Sisi, z gwiazdami we włosach" loading="lazy"></div>
+  <div class="txt"><h2 data-t="stT"></h2><p id="words"></p></div>
+</section>
+
+<section class="shop" id="sklep" data-light>
+  <div class="head"><h2 data-t="shopT"></h2><div class="chips" id="chips" role="group"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="gift" id="prezent">
+  <div class="ctl">
+    <h2 data-t="gT"></h2><p data-t="gP"></p>
+    <output id="gOut"></output>
+    <input type="range" id="gR" min="100" max="450" step="10" value="200" aria-labelledby="gOut">
+    <div class="chips" id="gM" role="group"></div>
+  </div>
+  <div class="res" id="gRes" aria-live="polite"></div>
+</section>
+
+<section class="how">
+  <div class="steps"><h2 data-t="howT"></h2><ol><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ol></div>
+  <div class="facts">
+    <div><b data-count="925">925</b><span data-t="fa"></span></div>
+    <div><b>InPost</b><span data-t="fb"></span></div>
+    <div><b>PL<small>+</small>UA</b><span data-t="fc"></span></div>
+    <div><b data-count="4">4</b><span id="fd"></span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div class="sig"><img src="img/logo.png" alt="" width="72" height="72"><p data-t="foot"></p></div>
+    <nav><a href="#kolekcja" data-t="nav1"></a><a href="#historia" data-t="nav2"></a><a href="#sklep" data-t="nav3"></a><a href="#prezent" data-t="nav4"></a></nav>
+    <div><a class="btn" href="https://www.instagram.com/sisi.jewelry_/" target="_blank" rel="noopener">@sisi.jewelry_</a></div>
+  </div>
+  <div class="giant" aria-hidden="true"><span>S</span><span>I</span><span>S</span><span>I</span></div>
+  <p class="demo" data-t="demo"></p>
+</footer>
+
+<dialog id="pdp"></dialog>
+<dialog id="cart"></dialog>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="glints.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
